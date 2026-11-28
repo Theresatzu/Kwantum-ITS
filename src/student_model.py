@@ -150,5 +150,39 @@ print()
 
 if score > 0:
     print("Goed bezig! Je antwoord bevat belangrijke begrippen.")
+
+    student_model[zwakste_concept] += 0.1
+
 else:
     print("Dit antwoord mist belangrijke begrippen. Extra uitleg nodig.")
+
+    student_model[zwakste_concept] -= 0.05
+
+print()
+print("Bijgewerkt studentmodel:")
+print(student_model)
+
+print()
+print("Nieuw studentmodel:")
+
+for concept, score in student_model.items():
+    print(f"{concept}: {score}")
+
+nieuw_zwakste_concept = min(student_model, key=student_model.get)
+
+print()
+print("Volgende focus:")
+print(nieuw_zwakste_concept)
+
+print()
+print("Nieuw studentmodel:")
+
+for concept, score in student_model.items():
+    print(f"{concept}: {score}")
+
+nieuw_zwakste_concept = min(student_model, key=student_model.get)
+
+print()
+print("Volgende focus:")
+print(nieuw_zwakste_concept)
+
